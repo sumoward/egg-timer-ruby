@@ -87,6 +87,10 @@ class CLITest < Minitest::Test
     assert_equal 2, @out.string.scan("06:00 running").size
   end
 
+  def test_terminal_interrupt_byte_exits_with_interrupt_status
+    assert_equal 130, cli([[0, "\x03"]]).run(["soft"])
+  end
+
   def test_terminal_alarm_repeats_until_acknowledged_then_waits_to_cool
     events = [[360, nil], [2, nil], [0, " "], [10, nil], [0, "c"], [120, nil], [0, "\r"]]
     assert_equal 0, cli(events).run(["soft"])

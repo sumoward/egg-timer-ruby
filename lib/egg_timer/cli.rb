@@ -144,6 +144,8 @@ module EggTimer
         :quit if timer.phase == :cool
       when "q"
         :quit
+      when "\x03"
+        raise Interrupt
       end
     end
 
